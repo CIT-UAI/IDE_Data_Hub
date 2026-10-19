@@ -102,7 +102,7 @@ resource "aws_cloudfront_distribution" "main" {
 
     custom_header {
       name  = "X-CIT-Origin-Verify"
-      value = "cit-uai-stac-sec-token-2026-auth-prod"
+      value = var.origin_verify_token
     }
   }
 

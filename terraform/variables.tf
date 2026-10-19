@@ -23,9 +23,16 @@ variable "environment" {
 }
 
 variable "enable_waf" {
-  description = "Habilitar AWS WAFv2 ($7/mes fijo). Por defecto desactivado para mantener costo plano mínimo ($0 fijo)."
+  description = "Habilitar AWS WAFv2 ($5/mes base + $1/regla). Activado para blindaje perimetral y mitigación L7."
   type        = bool
-  default     = false
+  default     = true
+}
+
+variable "origin_verify_token" {
+  description = "Token criptográfico activo para validación de origen entre CloudFront y Lambda STAC Search"
+  type        = string
+  default     = "cit-uai-stac-sec-174c2ad7b2209e9dcc19fbe15f4d8358ef8e0073a1895834"
+  sensitive   = true
 }
 
 variable "cloudwatch_egress_threshold_gb" {
