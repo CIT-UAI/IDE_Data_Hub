@@ -29,9 +29,9 @@ variable "enable_waf" {
 }
 
 variable "origin_verify_token" {
-  description = "Token criptográfico activo para validación de origen entre CloudFront y Lambda STAC Search"
+  description = "Token criptográfico activo para validación de origen entre CloudFront y Lambda STAC Search (suministrar vía TF_VAR_origin_verify_token o secrets manager, nunca hardcodear en Git)"
   type        = string
-  default     = "cit-uai-stac-sec-174c2ad7b2209e9dcc19fbe15f4d8358ef8e0073a1895834"
+  default     = null
   sensitive   = true
 }
 
@@ -42,15 +42,15 @@ variable "cloudwatch_egress_threshold_gb" {
 }
 
 variable "rate_limit_general" {
-  description = "Límite de peticiones por IP en 5 minutos para tráfico general (si WAF está activo)"
+  description = "Límite de peticiones por IP en 5 minutos para tráfico general calibrado a uso humano (si WAF está activo)"
   type        = number
-  default     = 2000
+  default     = 300
 }
 
 variable "rate_limit_downloads" {
-  description = "Límite de descargas por IP en 5 minutos en rutas /download/ (si WAF está activo)"
+  description = "Límite de descargas por IP en 5 minutos en rutas /download/ calibrado a uso GIS humano (si WAF está activo)"
   type        = number
-  default     = 500
+  default     = 100
 }
 
 variable "alert_email" {

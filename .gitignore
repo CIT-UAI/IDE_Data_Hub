@@ -78,6 +78,14 @@ credentials.json
 *.pem
 *.key
 *.id_rsa
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+.terraform/
+.terraform.lock.hcl
+secreto_origen_stac_info.json
+rotar_secreto_origen_stac.py
 
 # 8. Archivos del sistema operativo y editores
 .DS_Store
